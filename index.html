@@ -1,264 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>The Greatest Show on Earth Isn't on Earth</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astronomy – Substack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- STAGE 03: PAGE STRUCTURE -->
+<!-- Icon sprite: reuse with <svg class="ic"><use href="#i-name"/></svg> -->
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 2h16v3H4zM4 6.5h16v3H4zM4 11h16v11l-8-5-8 5z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/></symbol>
+  <symbol id="i-subs" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/></symbol>
+  <symbol id="i-podcast" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6 6 0 0111 0"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 013-3h11l-3-3M20 13v2a3 3 0 01-3 3H6l3 3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
 
-    <header>
-        <h1>The Greatest Show on Earth Isn't on Earth</h1>
-
-        <p>
-            Mary Aliyah S. Bustamante |
-            ITE 10 - BRCS1 | BSIT-1
-        </p>
+<div class="scroll-area">
 
 
-        <p>
-            <em>
-                On cosmic detective work, invisible worlds, and why
-                astronomy is the most fascinating rabbit hole you can fall into.
-            </em>
-        </p>
-    </header>
+<header class="mobile-header">
+  <a href="#" class="logo" aria-label="Substack home"><svg class="ic"><use href="#i-logo"/></svg></a>
+  <div class="mobile-header-actions">
+    <button type="button" id="mobileSearchBtn" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+    <a href="#" aria-label="Profile"><svg class="ic"><use href="#i-user"/></svg></a>
+  </div>
+</header>
+
+<section class="mobile-following" aria-label="Profiles followed">
+  <ul>
+    <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>NIM</a></li>
+    <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>DAN</a></li>
+    <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>PK</a></li>
+    <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>BRI</a></li>
+  </ul>
+</section>
+
+<div class="app-layout">
+
+  
+  <aside class="sidebar">
+    <a href="#" class="logo" aria-label="Substack home"><svg class="ic"><use href="#i-logo"/></svg></a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#" class="active"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-subs"/></svg>Subscriptions</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-podcast"/></svg>Podcast</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-chat"/></svg>Chat</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-bell"/></svg>Activity</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-search"/></svg>Explore</a></li>
+        <li><a href="#"><svg class="ic"><use href="#i-user"/></svg>Profile</a></li>
+      </ul>
+    </nav>
+
+    <div class="menu-wrap">
+      <button type="button" class="create-btn" data-pop aria-expanded="false">Create ▾</button>
+      <ul class="pop">
+        <li><button type="button" data-create="Post">Post</button></li>
+        <li><button type="button" data-create="Note">Note</button></li>
+        <li><button type="button" data-create="Article">Article</button></li>
+        <li><button type="button" data-create="Video">Video</button></li>
+        <li><button type="button" data-create="Podcast">Podcast</button></li>
+      </ul>
+    </div>
+
+    <div class="menu-wrap more-wrap">
+      <button type="button" class="more-btn" data-pop aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg>More</button>
+      <ul class="pop">
+        <li><button type="button" data-more="Settings">Settings</button></li>
+        <li><button type="button" data-more="About app">About app</button></li>
+        <li><button type="button" data-more="Accessibility">Accessibility</button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN FEED ============ -->
+  <main class="feed">
+
+    <form class="add-post-box" id="addPostForm">
+      <svg class="ic"><use href="#i-user"/></svg>
+      <input type="text" id="addPostInput" placeholder="What's on your mind?" aria-label="What's on your mind?">
+    </form>
+
+    <div class="feed-filter menu-wrap">
+      <button type="button" id="filterBtn" data-pop aria-expanded="false">For you ▾</button>
+      <ul class="pop">
+        <li><button type="button" data-filter="for">For you</button></li>
+        <li><button type="button" data-filter="following">Following</button></li>
+      </ul>
+    </div>
+
+    <div id="posts">
+
+      <!-- Post 1: article -->
+      <article class="post" data-following="false">
+        <header class="post-header">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <span class="author">lei</span><time>Nov 9</time>
+          <div class="post-actions">
+            <div class="menu-wrap">
+              <button type="button" data-pop aria-label="More options">•••</button>
+              <ul class="pop">
+                <li><button type="button" data-act="copy">Copy link</button></li>
+                <li><button type="button" data-act="hide">Hide post</button></li>
+              </ul>
+            </div>
+            <button type="button" class="dismiss" aria-label="Dismiss post"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+        </header>
+
+        <div class="post-card">
+          <img src="images/nebula.jpg" alt="Nebula captured by a space telescope" class="post-image">
+          <h2>The Greatest Show on Earth Isn't on Earth</h2>
+          <p class="subtitle">On cosmic detective work, invisible worlds, and why astronomy is the most fascinating rabbit hole you can fall into</p>
+          <p class="excerpt">This is dedicated to the universe's wildest mechanics—from dying stars to invisible matter—and the absolute thrill of figuring out how reality actually works.</p>
+          <button type="button" class="bookmark" aria-label="Save post" aria-pressed="false"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+        </div>
+
+        <footer class="engagement">
+          <button type="button" class="like" data-count="1100" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg><span>1.1K</span></button>
+          <button type="button" class="comment" data-count="100"><svg class="ic"><use href="#i-chat"/></svg><span>100</span></button>
+          <button type="button" class="repost" data-count="1400" aria-pressed="false"><svg class="ic"><use href="#i-repost"/></svg><span>1.4K</span></button>
+          <button type="button" class="share" aria-label="Share"><svg class="ic"><use href="#i-share"/></svg></button>
+        </footer>
+      </article>
+
+      
+      <article class="post" data-following="true">
+        <header class="post-header">
+          <svg class="ic"><use href="#i-user"/></svg>
+          <span class="author">nim</span><time>Nov 17</time>
+          <div class="post-actions">
+            <div class="menu-wrap">
+              <button type="button" data-pop aria-label="More options">•••</button>
+              <ul class="pop">
+                <li><button type="button" data-act="copy">Copy link</button></li>
+                <li><button type="button" data-act="hide">Hide post</button></li>
+              </ul>
+            </div>
+            <button type="button" class="dismiss" aria-label="Dismiss post"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+        </header>
+        <p class="note">films r everything to me</p>
+        <footer class="engagement">
+          <button type="button" class="like" data-count="2500" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg><span>2.5K</span></button>
+          <button type="button" class="comment" data-count="600"><svg class="ic"><use href="#i-chat"/></svg><span>600</span></button>
+          <button type="button" class="repost" data-count="2000" aria-pressed="false"><svg class="ic"><use href="#i-repost"/></svg><span>2K</span></button>
+          <button type="button" class="share" aria-label="Share"><svg class="ic"><use href="#i-share"/></svg></button>
+        </footer>
+      </article>
+
+    </div>
+  </main>
+
+  
+  <aside class="right-sidebar">
+    <form class="search-form" role="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="search" class="search-input" placeholder="Search Substack" aria-label="Search Substack">
+    </form>
+
+    <section class="box">
+      <h2>Subscriptions</h2>
+      <ul class="subs-list">
+        <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>NIM</a></li>
+        <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>DAN</a></li>
+        <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>BRI</a></li>
+        <li><a href="#"><svg class="ic avatar-lg"><use href="#i-user"/></svg>PK</a></li>
+      </ul>
+    </section>
+
+    <section class="box">
+      <header class="box-head"><h2>Recommended for you</h2><a href="#">see all</a></header>
+      <ul class="rec-list">
+        <li><svg class="ic avatar-lg"><use href="#i-user"/></svg><div><strong>P. Beverly</strong><small>ITE 10</small></div><button type="button" class="subscribe">Subscribe</button><button type="button" class="dismiss" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></li>
+        <li><svg class="ic avatar-lg"><use href="#i-user"/></svg><div><strong>nimshi d.</strong></div><button type="button" class="subscribe">Subscribe</button><button type="button" class="dismiss" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></li>
+        <li><svg class="ic avatar-lg"><use href="#i-user"/></svg><div><strong>diana grace</strong></div><button type="button" class="subscribe">Subscribe</button><button type="button" class="dismiss" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></li>
+        <li><svg class="ic avatar-lg"><use href="#i-user"/></svg><div><strong>karlo</strong></div><button type="button" class="subscribe">Subscribe</button><button type="button" class="dismiss" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></li>
+        <li><svg class="ic avatar-lg"><use href="#i-user"/></svg><div><strong>JB</strong></div><button type="button" class="subscribe">Subscribe</button><button type="button" class="dismiss" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+</div><!-- /.scroll-area -->
 
 
-    <!-- STAGE 05: NAVIGATION -->
+<button type="button" class="fab" id="fab" aria-label="Add post"><svg class="ic"><use href="#i-plus"/></svg></button>
 
-    <nav>
-        <h2>Table of Contents</h2>
-
-        <ul>
-            <li>
-                <a href="#introduction">
-                Introduction to Astronomy
-            </a>
-        </li>
-
-        <li>
-            <a href="#discoveries">
-                Discoveries and Mysteries of the Universe
-            </a>
-        </li>
-
-        <li>
-            <a href="#conclusion">
-                The Wonders of the Universe
-            </a>
-        </li>
-    </ul>
+<nav class="bottom-nav nav" aria-label="Mobile navigation">
+  <ul>
+    <li><a href="#" class="active"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
+    <li><a href="#"><svg class="ic"><use href="#i-book"/></svg>Read</a></li>
+    <li><a href="#"><svg class="ic"><use href="#i-podcast"/></svg>Podcast</a></li>
+    <li><a href="#"><svg class="ic"><use href="#i-chat"/></svg>Chat</a></li>
+    <li><a href="#"><svg class="ic"><use href="#i-bell"/></svg>Activity</a></li>
+  </ul>
 </nav>
-
-<!-- STAGE 03: MAIN CONTENT -->
-
-    <main>
-
-        <article>
-
-            <!-- STAGE 04: FEATURE IMAGE -->
-
-            <figure>
-                <img src="image/astronomy-nebula.png"
-                    alt="A beautiful view of a glowing nebula surrounded by stars in deep space">
-                
-                <figcaption>
-                    A breathtaking view of a nebula in deep space,
-                    showing the beauty and mysteries of the universe.
-                </figcaption>
-            </figure>
-
-
-            <p>
-                <em>
-                  Image Source: NASA
-                  (https://science.nasa.gov/asset/webb/herbig-haro-4647-nircam-image/)
-                </em>
-            </p>
-
-
-            <!-- SECTION 1 -->
-
-            <section id="introduction">
-
-                <h2>Introduction to Astronomy</h2>
-
-                    <p>
-                        This is dedicated to the universe's wildest mechanics—
-                        from dying stars to invisible matter—and the absolute
-                        thrill of figuring out how reality actually works.
-                        I find astronomy endlessly intriguing because it is
-                        the ultimate detective story: we are stuck on one
-                        tiny planet, yet by decoding faint movements of
-                        ancient light, we can reconstruct the birth of
-                        galaxies and the violent physics of places we will
-                        never visit.
-                    </p>
-
-                    <p>
-                        Picture a crime scene billions of miles away, where
-                        you aren't allowed to touch a single piece of evidence.
-                    </p>
-
-                    <p>
-                        You can't collect a sample. You can't visit the site.
-                        You can't run a physical experiment on the subject.
-                        All you get is a faint, stretched-out beam of light
-                        that has never been traveling through freezing darkness
-                        for millions of years before hitting on a mirror on a
-                        mountaintop.
-                    </p>
-
-                    <p>
-                        And yet, from that single sliver of light, astronomers
-                        can tell what a star is made of, how fast it is
-                        spinning, how hot its surface is, whether it has
-                        planets orbiting it, and what kind of atmosphere
-                        those planets have.
-                    </p>
-
-                    <p>
-                        Think about how extremely cool that is.
-                    </p>
-
-                    <p>
-                        Astronomy isn't just memorizing constellations or
-                        staring passively through a backyard telescope.
-                        It is the most extreme form of detective work humanity
-                        has ever invented. Every photon that hits a detector
-                        is packed with hidden fingerprints. By splitting
-                        starlight through a prism technique called
-                        spectroscopy—scientists read dark absorption lines
-                        like a cosmic barcode, revealing the exact chemical
-                        recipe of worlds trillions of kilometers away.
-                    </p>
-
-                </section>
-
-
-                <!-- SECTION 2 -->
-
-                <section id="discoveries">
-
-                    <h2>Discoveries and Mysteries of the Universe</h2>
-
-                    <p>
-                        And the things they've uncovered out there put every
-                        sci-fi movie to shame.
-                    </p>
-
-                    <p>
-                        Take exoplanets, for example. For most human history,
-                        we didn't even know if planets existed outside 
-                        our solar system. Now, we've confirmed thousands of them,
-                        and the variety is bizarre. There are rogue planets
-                        wandering through interstellar dakness without a sun
-                        at all. There is a planet called HD 189733b where the
-                        weather forecast consists of 8,700-kilometer-per-hour
-                        winds blowing molten glass sideways.
-                    </p>
-
-                    <p>
-                        <strong>
-                            Astronomy completely breaks your intuition about
-                            what is normal, proving reality is far
-                            stranger than human imagination.
-                        </strong>
-                    </p>
-
-                    <p>
-                        Look deeper into the cosmos, and the rules of everyday
-                        physics start bending altogether. Consider neutron
-                        stars-the collapsed cores of giant dead stars. They
-                        pack more mass than our entire sun into a sphere the
-                        size of a city. A single teaspoon of neutron star
-                        material weighs roughly a billion tons—about as much
-                        as a mountain. They spin hundreds of times per second,
-                        sweeping beams of radiation across space like
-                        cosmic lighthouses.
-
-                    </p>
-
-                    <p>
-                        Even crazier? Everything we can see—every star,
-                        planet, moon, and galaxy is only a tiny piece of
-                        what is actually out there. Most of the universe is
-                        made of invisble stuff that scientists call dark
-                        matter and dark energy. We can't see it or touch it,
-                        yet we know it is there because we can see how it
-                        pulls  on galaxies and pushes the whole universe apart.
-                    </p>
-
-                    <p>
-                        What makes astronomy so addictive is that every answer
-                        unlocks ten better  questions. Every time we build a
-                        better telescope and look a little deeper into the
-                        dark, we find something brand new that surprises
-                        everyone. Every answer leads to more exciting questions.
-                    </p>
-
-                </section>
-
-
-
-                <!-- SECTION 3 -->
-
-                <section id="conclusion">
-
-                    <h2>The Wonders of the Universe</h2>
-
-                    <p>
-                        And here is the best part: you are actually made of
-                        the exact same stuff as the stars. The iron in your
-                        blood, calcium in your bones, and the oxygen you
-                        breathe were all cooked up inside ancient stars that
-                        lived and died long before Earth was even born.
-                        You aren't just looking at the universe; you are
-                        a small piece of it.
-                    </p>
-
-                    <p>
-                        You don't need to be a scientist or be good at math to
-                        love space. You just have to appreciate how amazing
-                        it is that people just stood on a small rock, looked up
-                        at tiny white dots in the night sky, and figured out
-                        how to measure stars, spot black holes, and find
-                        brand-new worlds.
-                    </p>
-
-                    <p>
-                        Once you start pulling on that thread, the rest of
-                        the world never look quite as ordinary again.
-                    </p>
-
-            </section>
-
-        </article>
-
-    </main>     
-
-
-    <!-- FOOTER -->
-
-    <footer>
-        <p>
-          Mary Aliyah S. Bustamante
-        </p>
-
-        <p>
-            ITE 10 - BRCS1 | BSIT-1
-        </p>
-
-        <p>
-            <a href="#top">Back to the beginning<a/>
-        </p>
-    </footer>
 
 </body>
 </html>
